@@ -9,20 +9,26 @@
 // Let's go from 1 to 16. This has been started for you, but there
 // are some problems. :-(
 //
-const std = import standard library;
-
-function main() void {
+const std = @import("std"); 
+const Print = std.debug.print;
+pub fn main() void {
     var i: u8 = 1;
     const stop_at: u8 = 16;
 
     // What kind of loop is this? A 'for' or a 'while'?
-    ??? (i <= stop_at) : (i += 1) {
-        if (i % 3 == 0) std.debug.print("Fizz", .{});
-        if (i % 5 == 0) std.debug.print("Buzz", .{});
-        if (!(i % 3 == 0) and !(i % 5 == 0)) {
-            std.debug.print("{}", .{???});
+    while (i <= stop_at) : (i += 1) {
+        if ((i % 3 == 0) and (i % 5 == 0)) {
+            Print("FizzBuzz, ", .{});
         }
-        std.debug.print(", ", .{});
+        else if (i % 3 == 0) {
+            Print("Fizz, ", .{});
+        }
+        else if (i % 5 == 0) {
+            Print("Buzz, ", .{});
+        } 
+        else {
+        Print("{}, ", .{i});
+        }
     }
-    std.debug.print("\n", .{});
+    Print("\n", .{});
 }

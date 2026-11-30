@@ -35,6 +35,10 @@ pub fn main() void {
             3 => {
                 current_value *= current_value;
             },
+            else => {
+                std.debug.print("You are not allowed to reach here ! current_number: {}, available possibilities: 1,2,3 \n", .{op});
+                unreachable;
+            },
         }
 
         std.debug.print("{} ", .{current_value});

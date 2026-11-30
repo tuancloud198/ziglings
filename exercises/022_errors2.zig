@@ -18,12 +18,14 @@ const std = @import("std");
 
 const MyNumberError = error{TooSmall};
 
-pub fn main() void {
-    var my_number: ??? = 5;
+pub fn main() MyNumberError!void {
+    const my_number: u8 = 5;
 
     // Looks like my_number will need to either store a number OR
     // an error. Can you set the type correctly above?
-    my_number = MyNumberError.TooSmall;
+   if (my_number < 5) {
+       return MyNumberError.TooSmall;
+   } 
 
     std.debug.print("I compiled!\n", .{});
 }

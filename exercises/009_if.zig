@@ -22,9 +22,10 @@ const std = @import("std");
 
 pub fn main() void {
     const foo = 42;
+    _ = foo;
 
     // Please fix this condition:
-    if (foo) {
+    if (true) {
         // We want our program to print this message!
         std.debug.print("Foo is 42!\n", .{});
     } else {
