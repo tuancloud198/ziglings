@@ -17,16 +17,10 @@ const Elephant = struct {
 };
 
 pub fn main() void {
-    var elephantA = Elephant{ .letter = 'A' };
-    // (Please add Elephant B here!)
-    var elephantC = Elephant{ .letter = 'C' };
-
-    // Link the elephants so that each tail "points" to the next elephant.
-    // They make a circle: A->B->C->A...
-    elephantA.tail = &elephantB;
-    // (Please link Elephant B's tail to Elephant C here!)
-    elephantC.tail = &elephantA;
-
+    var elephantDummy = Elephant{ .letter = 'D', .visited = true, .tail = undefined };
+    var elephantC = Elephant{ .letter = 'C', .visited = false, .tail = &elephantDummy, };
+    var elephantB = Elephant{ .letter = 'B', .visited = false, .tail = &elephantC, };
+    var elephantA = Elephant{ .letter = 'A', .visited = false, .tail = &elephantB, };
     visitElephants(&elephantA);
 
     std.debug.print("\n", .{});

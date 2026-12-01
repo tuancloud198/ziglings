@@ -27,7 +27,7 @@ const MyNumberError = error{
 };
 
 const std = @import("std");
-
+const Print = std.debug.print;
 pub fn main() void {
     const nums = [_]u8{ 2, 3, 4, 5, 6 };
 
@@ -38,7 +38,8 @@ pub fn main() void {
         if (n) |value| {
             std.debug.print("={}. ", .{value});
         } else |err| switch (err) {
-            MyNumberError.TooBig => std.debug.print(">4. ", .{}),
+            MyNumberError.TooBig => Print(">4. ", .{}),
+            MyNumberError.TooSmall => Print("<4. ", .{}), 
             // Please add a match for TooSmall here and have it print: "<4. "
         }
     }
